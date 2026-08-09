@@ -1,0 +1,113 @@
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(12, 12, 12, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 6px 8px;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.03);
+  animation: fadeIn 0.6s ease both;
+}
+
+.navbar__profile {
+  display: flex;
+  align-items: center;
+  margin-right: 4px;
+}
+
+.navbar__profile img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--border-hover);
+  transition: border-color var(--transition);
+}
+
+.navbar__profile img:hover {
+  border-color: var(--accent);
+}
+
+.navbar__links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar__links li {
+  display: inline-block;
+}
+
+.navbar__link-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  transition: color var(--transition), background var(--transition);
+  letter-spacing: 0.01em;
+  position: relative;
+}
+
+.navbar__link-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.05);
+}
+
+.navbar__link-btn.active {
+  color: var(--bg);
+  background: var(--accent);
+  font-weight: 600;
+}
+
+.navbar__email {
+  margin-left: 4px;
+}
+
+.navbar__email-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 7px 14px;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.navbar__email-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.04);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+  .navbar__email {
+    display: none;
+  }
+
+  .navbar__link-btn {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
